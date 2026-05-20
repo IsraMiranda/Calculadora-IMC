@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora IMC — Índice de Masa Corporal</title>
+  <meta name="description" content="Calcula tu Índice de Masa Corporal (IMC) con el estándar médico de la OMS. Obtén recomendaciones personalizadas de salud según tu resultado." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ══ HERO HEADER ══ -->
+  <header class="hero" role="banner">
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <div class="hero__badge">
+        <span class="pulse-dot"></span>
+        Estándar médico OMS
+      </div>
+      <h1 class="hero__title">Calculadora <span class="gradient-text">IMC</span></h1>
+      <p class="hero__subtitle">Índice de Masa Corporal</p>
+      <p class="hero__desc">Conoce tu estado de salud con base en los criterios establecidos por la <strong>Organización Mundial de la Salud</strong> y recibe recomendaciones médicas personalizadas.</p>
+    </div>
+    <div class="hero__scroll-indicator" aria-hidden="true">
+      <div class="scroll-arrow"></div>
+    </div>
+  </header>
+
+  <!-- ══ MAIN CONTENT ══ -->
+  <main class="main-content" id="main">
+
+    <!-- ── FORM CARD ── -->
+    <section class="card form-card" aria-label="Formulario de cálculo de IMC">
+      <div class="card__header">
+        <div class="card__icon" aria-hidden="true">⚕️</div>
+        <h2 class="card__title">Ingresa tus datos</h2>
+        <p class="card__subtitle">Proporciona tu información para calcular tu IMC</p>
+      </div>
+
+      <form id="imc-form" class="form" novalidate>
+
+        <!-- Sistema de unidades -->
+        <fieldset class="fieldset unit-toggle-group" id="unit-toggle-group">
+          <legend class="fieldset__legend">Sistema de unidades</legend>
+          <div class="toggle-pills" role="radiogroup" aria-label="Sistema de unidades">
+            <label class="pill" id="label-metric">
+              <input type="radio" name="unit-system" id="unit-metric" value="metric" checked />
+              <span class="pill__label">Métrico<br><small>kg / cm</small></span>
+            </label>
+            <label class="pill" id="label-imperial">
+              <input type="radio" name="unit-system" id="unit-imperial" value="imperial" />
+              <span class="pill__label">Imperial<br><small>lb / ft · in</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Sexo biológico -->
+        <fieldset class="fieldset" id="sex-group">
+          <legend class="fieldset__legend">Sexo biológico <span class="required">*</span></legend>
+          <div class="toggle-pills" role="radiogroup" aria-label="Sexo biológico">
+            <label class="pill">
+              <input type="radio" name="sex" id="sex-male" value="male" required />
+              <span class="pill__label">♂ Masculino</span>
+            </label>
+            <label class="pill">
+              <input type="radio" name="sex" id="sex-female" value="female" required />
+              <span class="pill__label">♀ Femenino</span>
+            </label>
+          </div>
+          <div class="field-error" id="sex-error" role="alert" aria-live="polite"></div>
+        </fieldset>
+
+        <!-- Edad -->
+        <div class="field" id="field-age">
+          <label class="field__label" for="age">
+            Edad <span class="required">*</span>
+          </label>
+          <div class="input-wrapper">
+            <input
+              type="number"
+              id="age"
+              name="age"
+              class="field__input"
+              placeholder="ej. 30"
+              min="2"
+              max="120"
+              step="1"
+              required
+              aria-describedby="age-error age-hint"
+            />
+            <span class="input-suffix">años</span>
+          </div>
+          <div class="field-hint" id="age-hint">Entre 2 y 120 años</div>
+          <div class="field-error" id="age-error" role="alert" aria-live="polite"></div>
+        </div>
+
+        <!-- Peso (métrico) -->
+        <div class="field field--metric" id="field-weight-metric">
+          <label class="field__label" for="weight-kg">
+            Peso <span class="required">*</span>
+          </label>
+          <div class="input-wrapper">
+            <input
+              type="number"
+              id="weight-kg"
+              name="weight-kg"
+              class="field__input"
+              placeholder="ej. 70"
+              min="1"
+              max="500"
+              step="0.1"
+              required
+              aria-describedby="weight-kg-error weight-kg-hint"
+            />
+            <span class="input-suffix">kg</span>
+          </div>
+          <input
+            type="range"
+            id="weight-kg-slider"
+            class="range-slider"
+            min="20"
+            max="200"
+            step="0.5"
+            value="70"
+            aria-label="Deslizador de peso en kilogramos"
+          />
+          <div class="field-hint" id="weight-kg-hint">Entre 1 y 500 kg</div>
+          <div class="field-error" id="weight-kg-error" role="alert" aria-live="polite"></div>
+        </div>
+
+        <!-- Peso (imperial) -->
+        <div class="field field--imperial hidden" id="field-weight-imperial">
+          <label class="field__label">
+            Peso <span class="required">*</span>
+          </label>
+          <div class="input-row">
+            <div class="input-wrapper">
+              <input
+                type="number"
+                id="weight-lb"
+                name="weight-lb"
+                class="field__input"
+                placeholder="ej. 154"
+                min="2"
+                max="1100"
+                step="1"
+                aria-describedby="weight-lb-error"
+              />
+              <span class="input-suffix">lb</span>
+            </div>
+          </div>
+          <div class="field-error" id="weight-lb-error" role="alert" aria-live="polite"></div>
+        </div>
+
+        <!-- Altura (métrico) -->
+        <div class="field field--metric" id="field-height-metric">
+          <label class="field__label" for="height-cm">
+            Altura <span class="required">*</span>
+          </label>
+          <div class="input-wrapper">
+            <input
+              type="number"
+              id="height-cm"
+              name="height-cm"
+              class="field__input"
+              placeholder="ej. 170"
+              min="50"
+              max="272"
+              step="0.5"
+              required
+              aria-describedby="height-cm-error height-cm-hint"
+            />
+            <span class="input-suffix">cm</span>
+          </div>
+          <input
+            type="range"
+            id="height-cm-slider"
+            class="range-slider"
+            min="100"
+            max="220"
+            step="0.5"
+            value="170"
+            aria-label="Deslizador de altura en centímetros"
+          />
+          <div class="field-hint" id="height-cm-hint">Entre 50 y 272 cm</div>
+          <div class="field-error" id="height-cm-error" role="alert" aria-live="polite"></div>
+        </div>
+
+        <!-- Altura (imperial) -->
+        <div class="field field--imperial hidden" id="field-height-imperial">
+          <label class="field__label">
+            Altura <span class="required">*</span>
+          </label>
+          <div class="input-row">
+            <div class="input-wrapper">
+              <input
+                type="number"
+                id="height-ft"
+                name="height-ft"
+                class="field__input"
+                placeholder="5"
+                min="1"
+                max="9"
+                step="1"
+                aria-describedby="height-imp-error"
+              />
+              <span class="input-suffix">ft</span>
+            </div>
+            <div class="input-wrapper">
+              <input
+                type="number"
+                id="height-in"
+                name="height-in"
+                class="field__input"
+                placeholder="7"
+                min="0"
+                max="11"
+                step="1"
+              />
+              <span class="input-suffix">in</span>
+            </div>
+          </div>
+          <div class="field-error" id="height-imp-error" role="alert" aria-live="polite"></div>
+        </div>
+
+        <!-- Botones -->
+        <div class="form-actions">
+          <button type="submit" id="btn-calculate" class="btn btn--primary" aria-label="Calcular Índice de Masa Corporal">
+            <span class="btn__icon" aria-hidden="true">🧮</span>
+            Calcular IMC
+          </button>
+          <button type="reset" id="btn-reset" class="btn btn--ghost" aria-label="Limpiar formulario">
+            Limpiar
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- ── RESULT CARD (hidden initially) ── -->
+    <section class="card result-card hidden" id="result-card" aria-label="Resultado de IMC" aria-live="polite">
+
+      <!-- Alert banner -->
+      <div class="alert-banner" id="alert-banner" role="alert">
+        <span class="alert-banner__icon" id="alert-icon" aria-hidden="true"></span>
+        <div class="alert-banner__body">
+          <strong class="alert-banner__title" id="alert-title"></strong>
+          <p class="alert-banner__msg" id="alert-msg"></p>
+        </div>
+      </div>
+
+      <!-- IMC value display -->
+      <div class="imc-display" aria-label="Valor de IMC calculado">
+        <div class="imc-display__circle" id="imc-circle" aria-hidden="true">
+          <svg class="imc-ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="imc-ring__track" cx="60" cy="60" r="50" />
+            <circle class="imc-ring__fill" id="imc-ring-fill" cx="60" cy="60" r="50" />
+          </svg>
+          <div class="imc-display__value">
+            <span class="imc-number" id="imc-number" aria-live="polite">--</span>
+            <span class="imc-unit">kg/m²</span>
+          </div>
+        </div>
+        <div class="imc-display__info">
+          <p class="imc-category-label">Categoría</p>
+          <p class="imc-category-value" id="imc-category"></p>
+          <p class="imc-range-label">Rango normal: <span class="imc-range-value">18.5 – 24.9 kg/m²</span></p>
+          <div class="imc-details" id="imc-details"></div>
+        </div>
+      </div>
+
+      <!-- Scale bar -->
+      <div class="scale-bar" aria-label="Escala de categorías IMC">
+        <div class="scale-bar__track">
+          <div class="scale-bar__segment scale-bar__segment--underweight" title="Bajo peso: < 18.5"></div>
+          <div class="scale-bar__segment scale-bar__segment--normal"      title="Normal: 18.5–24.9"></div>
+          <div class="scale-bar__segment scale-bar__segment--overweight"  title="Sobrepeso: 25–29.9"></div>
+          <div class="scale-bar__segment scale-bar__segment--obese1"      title="Obesidad I: 30–34.9"></div>
+          <div class="scale-bar__segment scale-bar__segment--obese2"      title="Obesidad II: 35–39.9"></div>
+          <div class="scale-bar__segment scale-bar__segment--obese3"      title="Obesidad III: ≥ 40"></div>
+          <div class="scale-bar__marker" id="scale-marker" aria-hidden="true">
+            <div class="scale-bar__marker-line"></div>
+            <div class="scale-bar__marker-dot"></div>
+          </div>
+        </div>
+        <div class="scale-bar__labels" aria-hidden="true">
+          <span>< 18.5</span>
+          <span>18.5</span>
+          <span>25</span>
+          <span>30</span>
+          <span>35</span>
+          <span>40+</span>
+        </div>
+        <div class="scale-bar__names" aria-hidden="true">
+          <span>Bajo peso</span>
+          <span>Normal</span>
+          <span>Sobrepeso</span>
+          <span>Obs. I</span>
+          <span>Obs. II</span>
+          <span>Obs. III</span>
+        </div>
+      </div>
+
+      <!-- Recommendations -->
+      <div class="recommendations" id="recommendations" aria-label="Recomendaciones médicas">
+        <h3 class="recommendations__title">
+          <span aria-hidden="true">🩺</span> Recomendaciones médicas
+        </h3>
+        <ul class="recommendations__list" id="recommendations-list" role="list"></ul>
+      </div>
+
+      <!-- Disclaimer -->
+      <p class="disclaimer">
+        ⚠️ <strong>Aviso:</strong> Este resultado es orientativo. El IMC es una herramienta de tamizaje, no un diagnóstico clínico. Consulta siempre a un profesional de la salud para una evaluación completa.
+      </p>
+
+      <!-- Recalculate button -->
+      <button class="btn btn--ghost btn--full" id="btn-recalculate" aria-label="Volver al formulario para recalcular">
+        ← Recalcular
+      </button>
+
+    </section>
+
+    <!-- ── INFO CARDS ── -->
+    <section class="info-grid" aria-label="Tabla de categorías IMC según OMS">
+      <h2 class="info-grid__title">Tabla de categorías IMC <span class="badge-oms">OMS</span></h2>
+      <div class="info-cards">
+
+        <article class="info-card info-card--underweight" tabindex="0">
+          <div class="info-card__bar"></div>
+          <div class="info-card__content">
+            <span class="info-card__range">< 18.5</span>
+            <h3 class="info-card__name">Bajo Peso</h3>
+            <p class="info-card__desc">Puede indicar desnutrición, anorexia u otras condiciones médicas.</p>
+          </div>
+        </article>
+
+        <article class="info-card info-card--normal" tabindex="0">
+          <div class="info-card__bar"></div>
+          <div class="info-card__content">
+            <span class="info-card__range">18.5 – 24.9</span>
+            <h3 class="info-card__name">Peso Normal</h3>
+            <p class="info-card__desc">Rango óptimo de acuerdo con los estándares de salud de la OMS.</p>
+          </div>
+        </article>
+
+        <article class="info-card info-card--overweight" tabindex="0">
+          <div class="info-card__bar"></div>
+          <div class="info-card__content">
+            <span class="info-card__range">25 – 29.9</span>
+            <h3 class="info-card__name">Sobrepeso</h3>
+            <p class="info-card__desc">Riesgo moderado de enfermedades cardiovasculares y metabólicas.</p>
+          </div>
+        </article>
+
+        <article class="info-card info-card--obese1" tabindex="0">
+          <div class="info-card__bar"></div>
+          <div class="info-card__content">
+            <span class="info-card__range">30 – 34.9</span>
+            <h3 class="info-card__name">Obesidad I</h3>
+            <p class="info-card__desc">Riesgo alto. Se recomienda intervención médica y cambios en el estilo de vida.</p>
+          </div>
+        </article>
+
+        <article class="info-card info-card--obese2" tabindex="0">
+          <div class="info-card__bar"></div>
+          <div class="info-card__content">
+            <span class="info-card__range">35 – 39.9</span>
+            <h3 class="info-card__name">Obesidad II</h3>
+            <p class="info-card__desc">Riesgo muy alto. Requiere atención médica especializada urgente.</p>
+          </div>
+        </article>
+
+        <article class="info-card info-card--obese3" tabindex="0">
+          <div class="info-card__bar"></div>
+          <div class="info-card__content">
+            <span class="info-card__range">≥ 40</span>
+            <h3 class="info-card__name">Obesidad III</h3>
+            <p class="info-card__desc">Obesidad mórbida. Riesgo extremo. Evaluación médica integral es fundamental.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer" role="contentinfo">
+    <p>Calculadora IMC · Basado en estándares <abbr title="Organización Mundial de la Salud">OMS</abbr> · Solo uso informativo</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
